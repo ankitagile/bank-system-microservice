@@ -1,0 +1,150 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/usr/share/maven/lib/guava.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m-----------------------< [0;36mcom.eazybytes:accounts[0;1m >-----------------------[m
+[[1;34mINFO[m] [1mBuilding  0.0.1-SNAPSHOT[m
+[[1;34mINFO[m]   from pom.xml
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mresources:3.5.0:resources[m [1m(default-resources)[m @ [36maccounts[0;1m ---[m
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mcompiler:3.15.0:compile[m [1m(default-compile)[m @ [36maccounts[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjib:3.5.2:dockerBuild[m [1m(default-cli)[m @ [36maccounts[0;1m ---[m
+[[1;33mWARNING[m] 'mainClass' configured in 'maven-jar-plugin' is not a valid Java class: ${start-class}
+[[1;34mINFO[m] 
+[[1;34mINFO[m] Containerizing application to Docker daemon as ankit3023/accounts...
+[[1;33mWARNING[m] Base image 'eclipse-temurin:25-jre' does not use a specific image digest - build may not be reproducible
+[[1;34mINFO[m] Getting manifest for base image eclipse-temurin:25-jre...
+[[1;34mINFO[m] Building dependencies layer...
+[[1;34mINFO[m] Building resources layer...
+[[1;34mINFO[m] Building jvm arg files layer...
+[[1;34mINFO[m] Building classes layer...
+[[1;34mINFO[m] The base image requires auth. Trying again for eclipse-temurin:25-jre...
+[[1;33mWARNING[m] The credential helper (docker-credential-desktop) has nothing for server URL: registry-1.docker.io
+
+Got output:
+
+credentials not found in native keychain
+
+[[1;33mWARNING[m] The credential helper (docker-credential-desktop) has nothing for server URL: registry.hub.docker.com
+
+Got output:
+
+credentials not found in native keychain
+
+[[1;33mWARNING[m] The credential helper (docker-credential-desktop) has nothing for server URL: index.docker.io
+
+Got output:
+
+credentials not found in native keychain
+
+[[1;33mWARNING[m] The credential helper (docker-credential-desktop) has nothing for server URL: docker.io
+
+Got output:
+
+credentials not found in native keychain
+
+[[1;34mINFO[m] Using base image with digest: sha256:945247f9d092703e0c6be92243ef3c51640229e23ab34d353c8dcdc73e6cd4e6
+[[1;34mINFO[m] 
+[[1;34mINFO[m] Container entrypoint set to [java, -cp, @/app/jib-classpath-file, com.eazybytes.accounts.AccountsApplication]
+[[1;34mINFO[m] Loading to Docker daemon...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] Built image to Docker daemon as ankit3023/accounts
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;32mBUILD SUCCESS[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  26.792 s
+[[1;34mINFO[m] Finished at: 2026-11-18T11:31:39+05:30
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+The push refers to repository [docker.io/ankit3023/accounts]
+517b871c26ea: Waiting
+517b871c26ea: Waiting
+517b871c26ea: Waiting
+517b871c26ea: Waiting
+517b871c26ea: Waiting
+517b871c26ea: Waiting
+517b871c26ea: Pushed
+96aae9022e0e: Waiting
+96aae9022e0e: Waiting
+96aae9022e0e: Waiting
+96aae9022e0e: Waiting
+96aae9022e0e: Waiting
+96aae9022e0e: Waiting
+96aae9022e0e: Pushed
+1f5590544273: Waiting
+1f5590544273: Waiting
+1f5590544273: Waiting
+1f5590544273: Waiting
+1f5590544273: Waiting
+1f5590544273: Waiting
+1f5590544273: Waiting
+1f5590544273: Waiting
+1f5590544273: Waiting
+88ff2d217194: Waiting
+88ff2d217194: Waiting
+88ff2d217194: Waiting
+88ff2d217194: Waiting
+88ff2d217194: Waiting
+88ff2d217194: Waiting
+88ff2d217194: Waiting
+88ff2d217194: Waiting
+88ff2d217194: Waiting
+88ff2d217194: Waiting
+88ff2d217194: Pushed
+4f4fb700ef54: Waiting
+4f4fb700ef54: Waiting
+4f4fb700ef54: Waiting
+4f4fb700ef54: Layer already exists
+1f5590544273: Pushed
+16450ae630c9: Waiting
+16450ae630c9: Waiting
+16450ae630c9: Waiting
+16450ae630c9: Waiting
+16450ae630c9: Waiting
+16450ae630c9: Waiting
+16450ae630c9: Waiting
+16450ae630c9: Waiting
+16450ae630c9: Waiting
+16450ae630c9: Pushed
+0d8b8c0bd9e9: Waiting
+0d8b8c0bd9e9: Waiting
+0d8b8c0bd9e9: Waiting
+0d8b8c0bd9e9: Waiting
+0d8b8c0bd9e9: Waiting
+0d8b8c0bd9e9: Waiting
+8d40aaa59286: Waiting
+8d40aaa59286: Waiting
+8d40aaa59286: Waiting
+8d40aaa59286: Waiting
+8d40aaa59286: Waiting
+8d40aaa59286: Waiting
+8d40aaa59286: Waiting
+8d40aaa59286: Waiting
+8d40aaa59286: Waiting
+8d40aaa59286: Waiting
+8d40aaa59286: Waiting
+8d40aaa59286: Pushed
+b046dd934fe4: Waiting
+b046dd934fe4: Waiting
+b046dd934fe4: Waiting
+b046dd934fe4: Waiting
+b046dd934fe4: Waiting
+b046dd934fe4: Waiting
+b046dd934fe4: Pushed
+cd441ff02f62: Waiting
+cd441ff02f62: Waiting
+cd441ff02f62: Waiting
+cd441ff02f62: Waiting
+cd441ff02f62: Waiting
+cd441ff02f62: Waiting
+cd441ff02f62: Pushed
+0d8b8c0bd9e9: Pushed
+latest: digest: sha256:0fdbebccfcb3047720a594efaa5a79c0e14c7b3686d1edc0ed3ec0637cb06090 size: 1888

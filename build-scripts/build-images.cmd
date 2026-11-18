@@ -3,7 +3,7 @@ setlocal enabledelayedexpansion
 
 set "SCRIPT_DIR=%~dp0"
 for %%I in ("%SCRIPT_DIR%..") do set "PROJECT_ROOT=%%~fI"
-set "SERVICES=configserver accounts loans cards"
+set "SERVICES=configserver eurekaserver accounts loans cards"
 set "PARALLEL=0"
 set "PUSH=0"
 set "ARGS="
@@ -55,7 +55,7 @@ goto :eof
 for %%S in (%SERVICES%) do (
     echo ==^> Building image for %%S
     pushd "%PROJECT_ROOT%\%%S"
-    call .\mvnw compile jib:dockerBuild
+    call mvn compile jib:dockerBuild
     if errorlevel 1 (
         popd
         echo Build failed for %%S
@@ -86,7 +86,7 @@ for %%S in (%SERVICES%) do (
         > "%LOG_DIR%\%%S.worker.cmd" (
             echo @echo off
             echo cd /d "%PROJECT_ROOT%\%%S"
-            echo call .\mvnw compile jib:dockerBuild ^> "%LOG_DIR%\%%S.log" 2^>^&1
+            echo call mvn compile jib:dockerBuild ^> "%LOG_DIR%\%%S.log" 2^>^&1
             echo if not errorlevel 1 docker push "!IMAGE_REF!" ^>^> "%LOG_DIR%\%%S.log" 2^>^&1
             echo echo %%errorlevel%% ^> "%LOG_DIR%\%%S.done"
         )
@@ -94,7 +94,7 @@ for %%S in (%SERVICES%) do (
         > "%LOG_DIR%\%%S.worker.cmd" (
             echo @echo off
             echo cd /d "%PROJECT_ROOT%\%%S"
-            echo call .\mvnw compile jib:dockerBuild ^> "%LOG_DIR%\%%S.log" 2^>^&1
+            echo call mvn compile jib:dockerBuild ^> "%LOG_DIR%\%%S.log" 2^>^&1
             echo echo %%errorlevel%% ^> "%LOG_DIR%\%%S.done"
         )
     )
