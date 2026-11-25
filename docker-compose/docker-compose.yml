@@ -1,66 +1,18 @@
 name: eazybank-microservices
 services:
-#  rabbit:
-#    image: rabbitmq:4-management
-#    ports:
-#      - "5672:5672"
-#      - "15672:15672"
-#    deploy:
-#      resources:
-#        limits:
-#          memory: 512m
-#    healthcheck:
-#      test: rabbitmq-diagnostics check_port_connectivity
-#      interval: 10s
-#      timeout: 5s
-#      retries: 10
-#      start_period: 5s
-#    environment:
-#      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:?set RABBITMQ_DEFAULT_USER in the env file}
-#      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?set RABBITMQ_DEFAULT_PASS in the env file}
-#    extends:
-#      file: common-config.yml
-#      service: network-deploy-service
-
-  accountsdb:
-    container_name: accountsdb
+  redis:
+    image: redis
     ports:
-      - "3306:3306"
-    volumes:
-      - D:\Java\Microservice\db_data\accounts-data:/var/lib/mysql
-    environment:
-      MYSQL_DATABASE: accountsdb
+      - "6379:6379"
+    healthcheck:
+      test: [ "CMD-SHELL", "redis-cli ping | grep PONG" ]
+      timeout: 10s
+      retries: 10
     extends:
       file: common-config.yml
-      service: microservice-db-config
-
-  loansdb:
-    container_name: loanssdb
-    ports:
-    - "3307:3306"
-    volumes:
-      - D:\Java\Microservice\db_data\loans-data:/var/lib/mysql
-    environment:
-      MYSQL_DATABASE: loansdb
-    extends:
-      file: common-config.yml
-      service: microservice-db-config
-
-  cardsdb:
-    container_name: cardsdb
-    ports:
-      - "3308:3306"
-    volumes:
-      - D:\Java\Microservice\db_data\cards-data:/var/lib/mysql
-    environment:
-      MYSQL_DATABASE: cardsdb
-    extends:
-      file: common-config.yml
-      service: microservice-db-config
-
-
+      service: network-deploy-service
   configserver:
-    image: "ankit3023/configserver:${IMAGE_TAG:-latest}"
+    image: "eazybytes/configserver:${IMAGE_TAG:-s10}"
     container_name: configserver-ms
     ports:
       - "8071:8071"
@@ -70,15 +22,12 @@ services:
       timeout: 5s
       retries: 10
       start_period: 5s
-#    depends_on:
-#      rabbit:
-#        condition: service_healthy
     extends:
       file: common-config.yml
       service: microservice-base-config
 
   eurekaserver:
-    image: "eazybytes/eurekaserver:${IMAGE_TAG:-latest}"
+    image: "eazybytes/eurekaserver:${IMAGE_TAG:-s10}"
     container_name: eurekaserver-ms
     ports:
       - "8070:8070"
@@ -95,55 +44,88 @@ services:
       file: common-config.yml
       service: microservice-configserver-config
 
-
   accounts:
-    image: "ankit3023/accounts:${IMAGE_TAG:-latest}"
+    image: "eazybytes/accounts:${IMAGE_TAG:-s10}"
     container_name: accounts-ms
     ports:
       - "8080:8080"
-    environment:
-      SPRING_DATASOURCE_URL: "jdbc:mysql://accountsdb:3306/accountsdb"
+    healthcheck:
+      test: [ "CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /actuator/health/readiness HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && grep -q '\"status\":\"UP\"' <&3" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
     depends_on:
       configserver:
         condition: service_healthy
-      accountsdb:
+      eurekaserver:
         condition: service_healthy
     extends:
       file: common-config.yml
       service: microservice-eureka-config
 
   loans:
-    image: "ankit3023/loans:${IMAGE_TAG:-latest}"
+    image: "eazybytes/loans:${IMAGE_TAG:-s10}"
     container_name: loans-ms
     ports:
       - "8090:8090"
-    environment:
-      SPRING_DATASOURCE_URL: "jdbc:mysql://loansdb:3306/loansdb"
+    healthcheck:
+      test: [ "CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8090 && printf 'GET /actuator/health/readiness HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && grep -q '\"status\":\"UP\"' <&3" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
     depends_on:
       configserver:
         condition: service_healthy
-      loansdb:
+      eurekaserver:
         condition: service_healthy
     extends:
       file: common-config.yml
       service: microservice-eureka-config
 
   cards:
-    image: "ankit3023/cards:${IMAGE_TAG:-latest}"
+    image: "eazybytes/cards:${IMAGE_TAG:-s10}"
     container_name: cards-ms
     ports:
       - "9000:9000"
-    environment:
-      SPRING_DATASOURCE_URL: "jdbc:mysql://cardsdb:3306/cardsdb"
+    healthcheck:
+      test: [ "CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /actuator/health/readiness HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && grep -q '\"status\":\"UP\"' <&3" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
     depends_on:
       configserver:
         condition: service_healthy
-      cardsdb:
-       condition: service_healthy
+      eurekaserver:
+        condition: service_healthy
     extends:
       file: common-config.yml
       service: microservice-eureka-config
 
+  gatewayserver:
+    image: "eazybytes/gatewayserver:${IMAGE_TAG:-s10}"
+    container_name: gatewayserver-ms
+    ports:
+      - "8072:8072"
+    depends_on:
+      accounts:
+        condition: service_healthy
+      loans:
+        condition: service_healthy
+      cards:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      SPRING_DATA_REDIS_CONNECT-TIMEOUT: 2s
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_DATA_REDIS_TIMEOUT: 1s
+    extends:
+      file: common-config.yml
+      service: microservice-eureka-config
 networks:
   eazybank:
     driver: bridge

@@ -52,3 +52,9 @@ info:
 logging:
   pattern:
     console: ${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %cyan(%msg%n)}
+
+resilience4j.bulkhead:
+  configs:
+    default:
+      maxConcurrentCalls: 2
+      maxWaitDuration: 1
