@@ -3,30 +3,6 @@ WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common
 WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
 WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
 [[1;34mINFO[m] Scanning for projects...
-[90mDownloading from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0mcom/google/cloud/tools/maven-metadata.xml
-[90mDownloading from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/springframework/boot/maven-metadata.xml
-[90mDownloading from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/flywaydb/maven-metadata.xml
-[90mDownloading from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/cyclonedx/maven-metadata.xml
-Progress (1): 234 BProgress (2): 234 B | 249 BProgress (3): 234 B | 249 B | 243 B                                   Downloaded[90m from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/springframework/boot/maven-metadata.xml[90m (249 B at 250 B/s)[0m
-[90mDownloading from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0mio/github/git-commit-id/maven-metadata.xml
-Progress (3): 234 B | 243 B | 708 B                                   Downloaded[90m from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/flywaydb/maven-metadata.xml[90m (234 B at 231 B/s)[0m
-Downloaded[90m from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/cyclonedx/maven-metadata.xml[90m (243 B at 237 B/s)[0m
-[90mDownloading from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/jetbrains/kotlin/maven-metadata.xml
-[90mDownloading from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/jooq/maven-metadata.xml
-Progress (2): 708 B | 255 BProgress (3): 708 B | 255 B | 375 BProgress (4): 708 B | 255 B | 375 B | 398 B                                           Downloaded[90m from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0mio/github/git-commit-id/maven-metadata.xml[90m (255 B at 1.7 kB/s)[0m
-[90mDownloading from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/liquibase/maven-metadata.xml
-Downloaded[90m from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/jooq/maven-metadata.xml[90m (398 B at 3.4 kB/s)[0m
-[90mDownloading from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/graalvm/buildtools/maven-metadata.xml
-Downloaded[90m from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/jetbrains/kotlin/maven-metadata.xml[90m (375 B at 2.9 kB/s)[0m
-[90mDownloading from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0mio/github/ascopes/maven-metadata.xml
-Downloaded[90m from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0mcom/google/cloud/tools/maven-metadata.xml[90m (708 B at 596 B/s)[0m
-Progress (1): 242 B                   [90mDownloading from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/apache/maven/plugins/maven-metadata.xml
-Progress (2): 242 B | 394 BProgress (3): 242 B | 394 B | 240 BProgress (4): 242 B | 394 B | 240 B | 4.1 kBProgress (4): 242 B | 394 B | 240 B | 8.2 kBProgress (4): 242 B | 394 B | 240 B | 10 kB                                            Downloaded[90m from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0mio/github/ascopes/maven-metadata.xml[90m (240 B at 1.9 kB/s)[0m
-[90mDownloading from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/codehaus/mojo/maven-metadata.xml
-Downloaded[90m from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/apache/maven/plugins/maven-metadata.xml[90m (10 kB at 88 kB/s)[0m
-Progress (3): 242 B | 394 B | 4.1 kBProgress (3): 242 B | 394 B | 8.2 kBProgress (3): 242 B | 394 B | 12 kB Progress (3): 242 B | 394 B | 16 kBProgress (3): 242 B | 394 B | 20 kB                                   Downloaded[90m from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/graalvm/buildtools/maven-metadata.xml[90m (242 B at 983 B/s)[0m
-Downloaded[90m from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/codehaus/mojo/maven-metadata.xml[90m (20 kB at 132 kB/s)[0m
-Downloaded[90m from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0morg/liquibase/maven-metadata.xml[90m (394 B at 1.2 kB/s)[0m
 [[1;34mINFO[m] 
 [[1;34mINFO[m] [1m---------------------< [0;36mcom.eazybytes:eurekaserver[0;1m >---------------------[m
 [[1;34mINFO[m] [1mBuilding  0.0.1-SNAPSHOT[m
@@ -35,7 +11,7 @@ Downloaded[90m from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0m
 [[1;34mINFO[m] 
 [[1;34mINFO[m] [1m--- [0;32mresources:3.5.0:resources[m [1m(default-resources)[m @ [36meurekaserver[0;1m ---[m
 [[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
-[[1;34mINFO[m] Copying 0 resource from src/main/resources to target/classes
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
 [[1;34mINFO[m] 
 [[1;34mINFO[m] [1m--- [0;32mcompiler:3.15.0:compile[m [1m(default-compile)[m @ [36meurekaserver[0;1m ---[m
 [[1;34mINFO[m] Nothing to compile - all classes are up to date.
@@ -48,8 +24,8 @@ Downloaded[90m from [0mcentral[90m: https://repo.maven.apache.org/maven2/[0m
 [[1;34mINFO[m] Getting manifest for base image eclipse-temurin:25-jre...
 [[1;34mINFO[m] Building dependencies layer...
 [[1;34mINFO[m] Building resources layer...
-[[1;34mINFO[m] Building jvm arg files layer...
 [[1;34mINFO[m] Building classes layer...
+[[1;34mINFO[m] Building jvm arg files layer...
 [[1;34mINFO[m] The base image requires auth. Trying again for eclipse-temurin:25-jre...
 [[1;33mWARNING[m] The credential helper (docker-credential-desktop) has nothing for server URL: registry-1.docker.io
 
@@ -85,122 +61,57 @@ credentials not found in native keychain
 [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
 [[1;34mINFO[m] [1;32mBUILD SUCCESS[m
 [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
-[[1;34mINFO[m] Total time:  32.948 s
-[[1;34mINFO[m] Finished at: 2026-11-25T12:16:56+05:30
+[[1;34mINFO[m] Total time:  36.058 s
+[[1;34mINFO[m] Finished at: 2026-12-01T11:28:42+05:30
 [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
 The push refers to repository [docker.io/ankit3023/eurekaserver]
-5050cb6f0906: Waiting
-dbda3fb9544c: Waiting
 517b871c26ea: Waiting
+517b871c26ea: Waiting
+517b871c26ea: Waiting
+517b871c26ea: Waiting
+517b871c26ea: Layer already exists
 96aae9022e0e: Waiting
-dbda3fb9544c: Waiting
-517b871c26ea: Waiting
-96aae9022e0e: Waiting
-5050cb6f0906: Waiting
-96aae9022e0e: Waiting
-5050cb6f0906: Waiting
-dbda3fb9544c: Waiting
-517b871c26ea: Waiting
-5050cb6f0906: Waiting
-dbda3fb9544c: Waiting
-517b871c26ea: Waiting
-96aae9022e0e: Waiting
-dbda3fb9544c: Waiting
-517b871c26ea: Waiting
-96aae9022e0e: Waiting
-5050cb6f0906: Waiting
-dbda3fb9544c: Waiting
-517b871c26ea: Waiting
-96aae9022e0e: Waiting
-5050cb6f0906: Waiting
-517b871c26ea: Waiting
-96aae9022e0e: Waiting
-5050cb6f0906: Waiting
-dbda3fb9544c: Waiting
-517b871c26ea: Waiting
-96aae9022e0e: Waiting
-5050cb6f0906: Waiting
-dbda3fb9544c: Waiting
-dbda3fb9544c: Waiting
-517b871c26ea: Waiting
-96aae9022e0e: Waiting
-5050cb6f0906: Waiting
-517b871c26ea: Waiting
-96aae9022e0e: Waiting
-5050cb6f0906: Waiting
-dbda3fb9544c: Waiting
-517b871c26ea: Waiting
-96aae9022e0e: Waiting
-5050cb6f0906: Waiting
-dbda3fb9544c: Waiting
-96aae9022e0e: Waiting
-5050cb6f0906: Waiting
-dbda3fb9544c: Waiting
-517b871c26ea: Waiting
-dbda3fb9544c: Waiting
-517b871c26ea: Waiting
-96aae9022e0e: Waiting
-5050cb6f0906: Waiting
-dbda3fb9544c: Waiting
-517b871c26ea: Waiting
-96aae9022e0e: Waiting
-5050cb6f0906: Waiting
-517b871c26ea: Waiting
-96aae9022e0e: Waiting
-5050cb6f0906: Waiting
-dbda3fb9544c: Waiting
-dbda3fb9544c: Waiting
-517b871c26ea: Waiting
-96aae9022e0e: Waiting
-5050cb6f0906: Waiting
-5050cb6f0906: Waiting
-dbda3fb9544c: Waiting
-517b871c26ea: Waiting
 96aae9022e0e: Waiting
 96aae9022e0e: Layer already exists
 5050cb6f0906: Waiting
-4f4fb700ef54: Waiting
-fa06fe8ddd50: Waiting
-dbda3fb9544c: Waiting
-517b871c26ea: Layer already exists
 5050cb6f0906: Waiting
+5050cb6f0906: Layer already exists
+dbda3fb9544c: Waiting
+dbda3fb9544c: Waiting
+dbda3fb9544c: Layer already exists
 4f4fb700ef54: Waiting
-fa06fe8ddd50: Waiting
-dbda3fb9544c: Waiting
-dbda3fb9544c: Waiting
-5050cb6f0906: Waiting
 4f4fb700ef54: Waiting
-fa06fe8ddd50: Waiting
-5050cb6f0906: Waiting
-4f4fb700ef54: Waiting
-fa06fe8ddd50: Waiting
-dbda3fb9544c: Waiting
-fa06fe8ddd50: Waiting
-dbda3fb9544c: Waiting
-5050cb6f0906: Waiting
-4f4fb700ef54: Waiting
-5050cb6f0906: Waiting
-4f4fb700ef54: Waiting
-fa06fe8ddd50: Waiting
-dbda3fb9544c: Waiting
-fa06fe8ddd50: Waiting
-dbda3fb9544c: Waiting
-59ef24fec906: Waiting
 4f4fb700ef54: Layer already exists
-59ef24fec906: Waiting
-59ef24fec906: Waiting
-59ef24fec906: Layer already exists
-e12c34447e16: Waiting
-e12c34447e16: Waiting
-e0d3cbc9be07: Waiting
-e12c34447e16: Layer already exists
-e0d3cbc9be07: Waiting
-fa06fe8ddd50: Pushed
-e0d3cbc9be07: Layer already exists
-9e22a7a79e50: Waiting
-9e22a7a79e50: Waiting
-9e22a7a79e50: Waiting
-9e22a7a79e50: Layer already exists
-5050cb6f0906: Pushed
-dbda3fb9544c: Pushed
-latest: digest: sha256:0aa6f83211fe0b423b01a6fc1a89adc5d48c50b576a7e118a8f36574e7b01389 size: 1885
+fa06fe8ddd50: Waiting
+fa06fe8ddd50: Waiting
+fa06fe8ddd50: Layer already exists
+a3c4e026771b: Waiting
+a3c4e026771b: Waiting
+a3c4e026771b: Waiting
+a3c4e026771b: Waiting
+a3c4e026771b: Waiting
+a3c4e026771b: Waiting
+a3c4e026771b: Waiting
+a3c4e026771b: Waiting
+15a091997c5c: Waiting
+15a091997c5c: Waiting
+15a091997c5c: Waiting
+15a091997c5c: Waiting
+15a091997c5c: Waiting
+15a091997c5c: Waiting
+15a091997c5c: Pushed
+2bc99ec1b3d5: Waiting
+2bc99ec1b3d5: Waiting
+2bc99ec1b3d5: Waiting
+2bc99ec1b3d5: Waiting
+2bc99ec1b3d5: Waiting
+2bc99ec1b3d5: Waiting
+2bc99ec1b3d5: Pushed
+d0e4c8e50886: Waiting
+d0e4c8e50886: Waiting
+d0e4c8e50886: Waiting
+d0e4c8e50886: Waiting
+d0e4c8e50886: Waiting
+d0e4c8e50886: Pushed
+a3c4e026771b: Pushed
+latest: digest: sha256:3dea0ad954cfaaa11d96b64ed8abcb08511595a5ca6f1eb52dce550c0cd12734 size: 1887
